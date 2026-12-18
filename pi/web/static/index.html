@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>우리 집 · 원격 도어락</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div id="doorbells" role="alert" aria-relevant="additions"></div>
+      <h1>우리 집</h1>
+      <details id="connection">
+        <summary><span id="summary" role="status">Pi 연결 확인 중</span></summary>
+        <div>
+          <p id="pi-status">Pi 연결 확인 중</p>
+          <p id="serial-status">시리얼 연결 확인 필요</p>
+          <p id="storage-status">기록 저장 확인 중</p>
+          <p id="video-status">영상 연결 확인 중</p>
+        </div>
+      </details>
+    </header>
+    <nav role="tablist" aria-label="도어락">
+      <button role="tab" id="home-tab" aria-controls="home" aria-selected="true">현관</button>
+      <button role="tab" id="visits-tab" aria-controls="timeline" aria-selected="false" tabindex="-1">방문 기록</button>
+      <button role="tab" id="history-tab" aria-controls="records" aria-selected="false" tabindex="-1">조작 기록</button>
+    </nav>
+    <section id="home" role="tabpanel" aria-labelledby="home-tab">
+      <div class="state-row">
+        <strong id="door-state" role="status">현재 상태 확인 불가</strong>
+        <svg id="padlock" viewBox="0 0 40 48" aria-hidden="true" hidden>
+          <path d="M9 19V13a11 11 0 0 1 22 0v6"/>
+          <rect x="3" y="19" width="34" height="27" rx="6"/>
+        </svg>
+      </div>
+      <div class="video">
+        <img id="camera" alt="현관 카메라 영상" hidden>
+        <p id="video-placeholder">영상 연결 확인 중</p>
+        <span id="live" hidden>LIVE</span>
+      </div>
+      <section class="controls" aria-label="도어락 제어">
+        <div id="slide" aria-hidden="true" hidden>
+          <span id="thumb">
+            <svg viewBox="0 0 28 28"><path d="M3 14h22m-9-9 9 9-9 9"/></svg>
+          </span>
+          <span>밀어서 잠금 해제</span>
+        </div>
+        <div class="actions">
+          <button id="lock" disabled>잠금</button>
+          <button id="unlock" disabled>버튼으로 잠금 해제</button>
+        </div>
+        <p id="result" role="status"></p>
+      </section>
+      <section aria-labelledby="recent-heading">
+        <div class="section-head">
+          <h2 id="recent-heading">최근 방문</h2>
+          <button id="all-visits">전체 보기</button>
+        </div>
+        <p id="no-recent">방문 기록을 확인 중입니다.</p>
+        <ol id="recent"></ol>
+      </section>
+    </section>
+    <section id="timeline" role="tabpanel" aria-labelledby="visits-tab" hidden>
+      <div id="filters" role="group" aria-label="방문 원인">
+        <button data-kind="" aria-pressed="true">전체</button>
+        <button data-kind="DOORBELL" aria-pressed="false">초인종</button>
+        <button data-kind="MOTION" aria-pressed="false">움직임 감지</button>
+      </div>
+      <p id="no-visits">방문 기록을 확인 중입니다.</p>
+      <ol id="visits"></ol>
+    </section>
+    <section id="records" role="tabpanel" aria-labelledby="history-tab" tabindex="0" hidden>
+      <h2>최근 알림</h2>
+      <p>‘문 열림’과 ‘문 닫힘’은 각각 잠금 해제와 잠김 표시입니다. 실제 문 개폐는 감지하지 않습니다.</p>
+      <p id="no-alerts">아직 새 알림이 없습니다.</p>
+      <ol id="alerts"></ol>
+      <h2>변경 기록</h2>
+      <p id="no-history">변경 기록을 확인 중입니다.</p>
+      <button id="older" hidden>이전 기록</button>
+      <ol id="history"></ol>
+    </section>
+  </main>
+  <div id="changes" role="status"></div>
+  <dialog id="confirm" aria-labelledby="question">
+    <h2 id="question">잠금을 해제할까요?</h2>
+    <form method="dialog">
+      <button autofocus>취소</button>
+      <button id="approve" type="button">잠금 해제</button>
+    </form>
+  </dialog>
+  <dialog id="photo" aria-labelledby="photo-title">
+    <h2 id="photo-title"></h2>
+    <img id="enlarged" alt="확대한 방문 사진">
+    <p id="photo-error" hidden>사진을 불러올 수 없습니다.</p>
+    <form method="dialog"><button autofocus>닫기</button></form>
+  </dialog>
+</body>
+</html>
