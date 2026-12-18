@@ -42,7 +42,7 @@
 
 ### 작업별 AI 프롬프트
 
-기획부터 실물 검증까지 여덟 가지 작업을 골랐다. 작업을 펼치면 AI에 입력한 프롬프트와 시험 조건, 실제 확인한 결과를 함께 볼 수 있다.
+기획부터 실물 검증까지 여덟 가지 작업을 골랐다. 각 프롬프트 아래에 시험 조건과 확인 결과를 정리했다. 제목을 누르면 해당 작업을 접거나 펼칠 수 있다.
 
 <details open>
 <summary><strong>01　기획</strong>　외출 중 방문자 확인부터 현장 인증까지 시험 기준 세우기</summary>
@@ -67,7 +67,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><strong>02　통신 설계</strong>　해제 명령을 보낸 직후 USB가 끊긴다면</summary>
 
 **프롬프트 입력**
@@ -90,7 +90,7 @@ USB가 끊기면 어떻게 해야 할까요?
 
 </details>
 
-<details>
+<details open>
 <summary><strong>03　멀티 에이전트</strong>　통신 규약을 공유하고 기능별로 나눠 개발하기</summary>
 
 **프롬프트 입력**
@@ -113,7 +113,7 @@ USB가 끊기면 어떻게 해야 할까요?
 
 </details>
 
-<details>
+<details open>
 <summary><strong>04　실물 진단</strong>　잠금 회신과 LED 표시가 다른 원인 찾기</summary>
 
 **프롬프트 입력**
@@ -136,7 +136,7 @@ USB가 끊기면 어떻게 해야 할까요?
 
 </details>
 
-<details>
+<details open>
 <summary><strong>05　펌웨어</strong>　경고음이 울리는 동안에도 초인종과 원격 제어 처리하기</summary>
 
 **프롬프트 입력**
@@ -160,7 +160,7 @@ USB가 끊기면 어떻게 해야 할까요?
 
 </details>
 
-<details>
+<details open>
 <summary><strong>06　방문 사진</strong>　카메라가 멈춰도 잠금 명령을 처리하고 방문 기록 남기기</summary>
 
 **프롬프트 입력**
@@ -183,7 +183,7 @@ USB가 끊기면 어떻게 해야 할까요?
 
 </details>
 
-<details>
+<details open>
 <summary><strong>07　모바일 웹</strong>　밀기와 버튼 조작에 따른 해제 요청 횟수 비교하기</summary>
 
 **프롬프트 입력**
@@ -206,7 +206,7 @@ USB가 끊기면 어떻게 해야 할까요?
 
 </details>
 
-<details>
+<details open>
 <summary><strong>08　통합 검증</strong>　사진이 두 장 남았는데도 초인종을 다시 시험한 이유</summary>
 
 **프롬프트 입력**
